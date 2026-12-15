@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Pembelajaran — Muhammad Fariz Ritonga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #040914;
+      --bg-elevated: #091324;
+      --card: #0c182c;
+      --modal-bg: #111822;
+      --text: #f3f7ff;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #fbbf24;
+      --blue: #38bdf8;
+      --btn-dark-text: #04110b;
+    }
+
+    body.light-mode {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --modal-bg: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --gold: #d97706;
+      --blue: #0284c7;
+      --btn-dark-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: "Tajawal", "Inter", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    @keyframes cardFloatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+    @keyframes backBtnFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* ================= HEADER ================= */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-toggle-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--accent);
+      color: var(--btn-dark-text);
+    }
+
+    /* ================= TOMBOL KEMBALI MODERN & MENGAMBANG ================= */
+    .floating-back-wrap {
+      margin-top: 28px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back-floating {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28), 0 0 16px color-mix(in srgb, var(--accent) 18%, transparent);
+      animation: backBtnFloat 3.2s ease-in-out infinite;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-back-floating:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--btn-dark-text);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .back-arrow-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .btn-back-floating:hover .back-arrow-icon {
+      transform: translateX(-3px);
+    }
+
+    html[dir="rtl"] .btn-back-floating:hover .back-arrow-icon {
+      transform: translateX(3px);
+    }
+
+    /* ================= HERO & FILTER ================= */
+    .page-hero {
+      padding: 22px 0 28px;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-desc {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* ================= GRID 6 CARD VIDEO ================= */
+    .video-section {
+      padding: 20px 0 64px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      animation: cardFloatGentle 3.8s ease-in-out infinite;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .video-card:nth-child(2) { animation-delay: 0.3s; }
+    .video-card:nth-child(3) { animation-delay: 0.6s; }
+    .video-card:nth-child(4) { animation-delay: 0.9s; }
+    .video-card:nth-child(5) { animation-delay: 1.2s; }
+    .video-card:nth-child(6) { animation-delay: 1.5s; }
+
+    .video-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+      box-shadow: 0 20px 38px rgba(16, 185, 129, 0.16);
+    }
+
+    .video-frame-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #070e1d;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .video-frame-box video,
+    .video-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-placeholder-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, rgba(12, 24, 44, 0.94), rgba(4, 9, 20, 0.96));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .play-circle-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: var(--btn-dark-text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 55%, transparent);
+      transition: transform 0.2s ease;
+    }
+
+    .play-circle-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .video-placeholder-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      max-width: 28ch;
+    }
+
+    .video-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .video-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .video-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .video-duration {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .video-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .video-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .video-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-watch-modal {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-watch-modal:hover {
+      background: var(--accent);
+      color: var(--btn-dark-text);
+    }
+
+    /* ================= MODAL PEMUTAR VIDEO BESAR ================= */
+    .player-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.82);
+      backdrop-filter: blur(7px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9500;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .player-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .player-modal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--modal-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .player-modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .player-stage {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #050a14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-stage video,
+    .player-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 960px) {
+      .video-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span data-i18n="brandName">Muhammad Fariz Ritonga</span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Mode Terang</span>
+        </button>
+        <button type="button" id="langToggleBtn" class="lang-toggle-btn">
+          Ganti ke العربية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOMBOL KEMBALI KE HALAMAN UTAMA YANG MODERN & MENGAMBANG -->
+    <div class="floating-back-wrap">
+      <a href="index.html" class="btn-back-floating">
+        <span class="back-arrow-icon">←</span>
+        <span data-i18n="backToHome">Kembali ke Halaman Utama</span>
+      </a>
+    </div>
+
+    <!-- HERO -->
+    <section class="page-hero">
+      <div class="kicker" data-i18n="kicker">Arsip &amp; Ruang Putar</div>
+      <h1 class="page-title" data-i18n="pageTitle">Video Pembelajaran</h1>
+      <p class="page-desc" data-i18n="pageDesc">
+        Kumpulan video dari kanal Muhammad Farshar seputar latihan bahasa Arab, pensyarahan hadits,
+        vlog keseharian di pondok, serta pembelajaran yang dapat diputar langsung di halaman ini.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="Filter kategori video">
+        <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">Semua (6)</button>
+        <button type="button" class="filter-btn" data-filter="arab" data-i18n="filterArab">Bahasa Arab &amp; Hadits</button>
+        <button type="button" class="filter-btn" data-filter="pondok" data-i18n="filterPondok">Vlog &amp; Pondok</button>
+        <button type="button" class="filter-btn" data-filter="lainnya" data-i18n="filterOther">Dokumentasi</button>
+      </div>
+    </section>
+
+    <!-- 6 CARD VIDEO PEMBELAJARAN -->
+    <section class="video-section">
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+  </main>
+
+  <!-- MODAL PEMUTAR VIDEO -->
+  <div id="playerModalBackdrop" class="player-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+    <div class="player-modal-card">
+      <div class="player-modal-header">
+        <h2 id="playerModalTitle" style="font-size: 1.08rem; font-weight: 700;"></h2>
+        <button type="button" id="playerModalClose" class="player-modal-close" aria-label="Tutup">✕</button>
+      </div>
+      <div id="playerStage" class="player-stage"></div>
+    </div>
+  </div>
+
+  <script>
+    /* DATA 6 VIDEO PEMBELAJARAN DARI KANAL @MuhammadFarshar */
+    const videoItems = [
+      {
+        id: "vid-1",
+        category: "arab",
+        duration: "03:26",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/ib4QM2pSRo0",
+        idText: {
+          tag: "Bahasa Arab",
+          title: "Video Tentang Pensyarahan Hadits Dengan Bahasa Arab",
+          desc: "Penyampaian dan pensyarahan hadits menggunakan bahasa Arab oleh Muhammad Farshar.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "اللغة العربية",
+          title: "فيديو حول شرح الحديث باللغة العربية",
+          desc: "شرح الحديث باللغة العربية بقناة محمد فرشر.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      },
+      {
+        id: "vid-2",
+        category: "arab",
+        duration: "04:47",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/uqA64LR1YVQ",
+        idText: {
+          tag: "Bahasa Arab",
+          title: "Video Tentang Kedua Orang Tua Dengan bahasa Arab",
+          desc: "Materi dan penyampaian bertema kedua orang tua dengan bahasa Arab di kanal Muhammad Farshar.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "اللغة العربية",
+          title: "فيديو حول الوالدين باللغة العربية",
+          desc: "مشاركة وتقديم حول برّ الوالدين باللغة العربية.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      },
+      {
+        id: "vid-3",
+        category: "pondok",
+        duration: "03:07",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/ZalCbHZN09M",
+        idText: {
+          tag: "Vlog Pondok",
+          title: "Video Vlog Tentang Keseharian Saya Di Pondok Dengan Bahasa Arab",
+          desc: "Catatan keseharian di pondok yang dikemas dalam vlog berbahasa Arab.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "يوميات المعهد",
+          title: "فلوج حول يومياتي في المعهد باللغة العربية",
+          desc: "توثيق للأنشطة اليومية في المعهد باللغة العربية.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      },
+      {
+        id: "vid-4",
+        category: "arab",
+        duration: "01:44",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/OviamEB4Tmc",
+        idText: {
+          tag: "Bahasa Arab",
+          title: "Video Latihan Membaca Bahasa Arab Gundul",
+          desc: "Latihan membaca teks bahasa Arab tanpa harakat (gundul) sebagai bagian dari proses belajar.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "اللغة العربية",
+          title: "تدريب قراءة النصوص العربية غير المشكولة",
+          desc: "التدرّب على قراءة النصوص العربية دون تشكيل ضمن مسيرة التعلّم.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      },
+      {
+        id: "vid-5",
+        category: "lainnya",
+        duration: "30:53",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/NYt7TdEXxvk",
+        idText: {
+          tag: "Dokumentasi",
+          title: "MUHAMMAD FARIZ RITONGA",
+          desc: "Rekaman dan dokumentasi belajar di kanal YouTube Muhammad Farshar.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "توثيق",
+          title: "محمد فارس ريتونغا",
+          desc: "تسجيل وتوثيق ضمن قناة يوتيوب محمد فرشر.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      },
+      {
+        id: "vid-6",
+        category: "pondok",
+        duration: "03:26",
+        mp4Src: "",
+        youtubeEmbed: "https://www.youtube.com/embed/ib4QM2pSRo0",
+        idText: {
+          tag: "Pilihan Belajar",
+          title: "Pensyarahan Hadits (Putar Ulang / Cadangan)",
+          desc: "Slot kartu ke-6 dari arsip video Muhammad Farshar; bisa diganti dengan video baru kapan saja.",
+          watchBtn: "Putar Video ▶",
+          emptyNote: "Isi tautan video (.mp4 / YouTube) di data videoItems untuk memutar rekaman."
+        },
+        arText: {
+          tag: "مختارات",
+          title: "شرح الحديث (بطاقة إضافية)",
+          desc: "البطاقة السادسة من أرشيف قناة محمد فرشر، ويمكن تحديثها بأي مقطع جديد.",
+          watchBtn: "تشغيل الفيديو ▶",
+          emptyNote: "أضف رابط الفيديو (.mp4 أو يوتيوب) في بيانات الفيديو لتشغيله هنا."
+        }
+      }
+    ];
+
+    const translations = {
+      id: {
+        brandName: "Muhammad Fariz Ritonga",
+        backToHome: "Kembali ke Halaman Utama",
+        kicker: "Arsip & Ruang Putar",
+        pageTitle: "Video Pembelajaran",
+        pageDesc: "Kumpulan video dari kanal Muhammad Farshar seputar latihan bahasa Arab, pensyarahan hadits, vlog keseharian di pondok, serta pembelajaran yang dapat diputar langsung di halaman ini.",
+        filterAll: "Semua (6)",
+        filterArab: "Bahasa Arab & Hadits",
+        filterPondok: "Vlog & Pondok",
+        filterOther: "Dokumentasi"
+      },
+      ar: {
+        brandName: "محمد فارس ريتونغا",
+        backToHome: "العودة إلى الصفحة الرئيسية",
+        kicker: "الأرشيف ومنصّة العرض",
+        pageTitle: "فيديوهات التعلّم",
+        pageDesc: "مجموعة من مقاطع قناة محمد فرشر لتدريب اللغة العربية وشرح الحديث ويوميات المعهد لتشغيلها مباشرة هنا.",
+        filterAll: "الكل (٦)",
+        filterArab: "العربية والحديث",
+        filterPondok: "اليوميات والمعهد",
+        filterOther: "توثيق"
+      }
+    };
+
+    /* SINKRONISASI TEMA & BAHASA DENGAN HALAMAN UTAMA */
+    const savedTheme = localStorage.getItem("portfolioTheme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light-mode");
+    }
+
+    const savedLang = localStorage.getItem("portfolioLang");
+    let currentLang = savedLang === "ar" ? "ar" : "id";
+    let activeFilter = "all";
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+
+    function updateThemeBtn() {
+      const isLight = document.body.classList.contains("light-mode");
+      if (currentLang === "ar") {
+        themeIcon.textContent = isLight ? "🌙" : "☀️";
+        themeLabel.textContent = isLight ? "الوضع الليلي" : "الوضع النهاري";
+      } else {
+        themeIcon.textContent = isLight ? "🌙" : "☀️";
+        themeLabel.textContent = isLight ? "Mode Gelap" : "Mode Terang";
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isLightNow = document.body.classList.toggle("light-mode");
+      localStorage.setItem("portfolioTheme", isLightNow ? "light" : "dark");
+      updateThemeBtn();
+    });
+
+    function buildPlayerElement(item, lang, compact) {
+      const txt = lang === "ar" ? item.arText : item.idText;
+
+      if (item.mp4Src) {
+        const vid = document.createElement("video");
+        vid.src = item.mp4Src;
+        vid.controls = true;
+        vid.preload = "metadata";
+        if (!compact) vid.autoplay = true;
+        return vid;
+      }
+
+      if (item.youtubeEmbed) {
+        const iframe = document.createElement("iframe");
+        iframe.src = item.youtubeEmbed;
+        iframe.title = txt.title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.allowFullscreen = true;
+        return iframe;
+      }
+
+      const overlay = document.createElement("div");
+      overlay.className = "video-placeholder-overlay";
+      overlay.innerHTML = `
+        <button type="button" class="play-circle-btn" aria-label="${txt.watchBtn}">▶</button>
+        <p class="video-placeholder-note">${txt.emptyNote}</p>
+      `;
+      overlay.querySelector(".play-circle-btn").addEventListener("click", () => openPlayerModal(item.id));
+      return overlay;
+    }
+
+    const videoGrid = document.getElementById("videoGrid");
+
+    function renderVideos() {
+      videoGrid.innerHTML = "";
+      const filtered = videoItems.filter((item) => activeFilter === "all" || item.category === activeFilter);
+
+      filtered.forEach((item) => {
+        const txt = currentLang === "ar" ? item.arText : item.idText;
+        const card = document.createElement("article");
+        card.className = "video-card";
+
+        const frameBox = document.createElement("div");
+        frameBox.className = "video-frame-box";
+        frameBox.appendChild(buildPlayerElement(item, currentLang, true));
+
+        const body = document.createElement("div");
+        body.className = "video-body";
+        body.innerHTML = `
+          <div class="video-meta-top">
+            <span class="video-tag">${txt.tag}</span>
+            <span class="video-duration">${item.duration}</span>
+          </div>
+          <h3 class="video-title">${txt.title}</h3>
+          <p class="video-desc">${txt.desc}</p>
+          <div class="video-actions">
+            <button type="button" class="btn-watch-modal" data-open-vid="${item.id}">${txt.watchBtn}</button>
+          </div>
+        `;
+
+        card.appendChild(frameBox);
+        card.appendChild(body);
+        videoGrid.appendChild(card);
+      });
+
+      videoGrid.querySelectorAll("[data-open-vid]").forEach((btn) => {
+        btn.addEventListener("click", () => openPlayerModal(btn.getAttribute("data-open-vid")));
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("portfolioLang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      langToggleBtn.textContent = lang === "ar" ? "Ganti ke Indonesia" : "Ganti ke العربية";
+      updateThemeBtn();
+      renderVideos();
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "id" ? "ar" : "id");
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.getAttribute("data-filter");
+        renderVideos();
+      });
+    });
+
+    /* MODAL PEMUTAR VIDEO */
+    const playerBackdrop = document.getElementById("playerModalBackdrop");
+    const playerStage = document.getElementById("playerStage");
+    const playerModalTitle = document.getElementById("playerModalTitle");
+    const playerModalClose = document.getElementById("playerModalClose");
+
+    function openPlayerModal(id) {
+      const item = videoItems.find((v) => v.id === id);
+      if (!item) return;
+      const txt = currentLang === "ar" ? item.arText : item.idText;
+      playerModalTitle.textContent = txt.title;
+      playerStage.innerHTML = "";
+      playerStage.appendChild(buildPlayerElement(item, currentLang, false));
+      playerBackdrop.classList.add("active");
+    }
+
+    function closePlayerModal() {
+      playerBackdrop.classList.remove("active");
+      playerStage.innerHTML = "";
+    }
+
+    playerModalClose.addEventListener("click", closePlayerModal);
+    playerBackdrop.addEventListener("click", (e) => {
+      if (e.target === playerBackdrop) closePlayerModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closePlayerModal();
+    });
+
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>

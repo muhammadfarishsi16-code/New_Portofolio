@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Proyek Web &amp; Kode — Muhammad Fariz Ritonga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #040914;
+      --bg-elevated: #091324;
+      --card: #0c182c;
+      --code-bg: #060d19;
+      --text: #f3f7ff;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --gold: #fbbf24;
+      --blue: #38bdf8;
+      --purple: #a855f7;
+      --btn-dark-text: #04110b;
+    }
+
+    body.light-mode {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --card: #ffffff;
+      --code-bg: #0f172a;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.12);
+      --gold: #d97706;
+      --blue: #0284c7;
+      --purple: #7e22ce;
+      --btn-dark-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: "Tajawal", "Inter", sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    @keyframes cardFloatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes backBtnFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* ================= HEADER ================= */
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .lang-toggle-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-toggle-btn:hover {
+      background: var(--accent);
+      color: var(--btn-dark-text);
+    }
+
+    /* ================= TOMBOL KEMBALI MODERN & MENGAMBANG ================= */
+    .floating-back-wrap {
+      margin-top: 28px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-back-floating {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+      border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28), 0 0 16px color-mix(in srgb, var(--accent) 18%, transparent);
+      animation: backBtnFloat 3.2s ease-in-out infinite;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-back-floating:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--btn-dark-text);
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .back-arrow-icon {
+      transition: transform 0.25s ease;
+    }
+
+    .btn-back-floating:hover .back-arrow-icon {
+      transform: translateX(-3px);
+    }
+
+    html[dir="rtl"] .btn-back-floating:hover .back-arrow-icon {
+      transform: translateX(3px);
+    }
+
+    .github-pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .github-pill-link:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* ================= HERO ================= */
+    .page-hero {
+      padding: 22px 0 32px;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-size: clamp(1.85rem, 4.2vw, 3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .page-desc {
+      max-width: 62ch;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* ================= GRID 3 CARD PROYEK WEB KLIK-LANGSUNG ================= */
+    .projects-section {
+      padding: 12px 0 72px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    .web-project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(165deg, var(--card), color-mix(in srgb, var(--bg-elevated) 84%, var(--blue) 5%));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+      animation: cardFloatGentle 4s ease-in-out infinite;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .web-project-card:nth-child(2) { animation-delay: 0.4s; }
+    .web-project-card:nth-child(3) { animation-delay: 0.8s; }
+
+    .web-project-card:hover {
+      border-color: color-mix(in srgb, var(--accent) 75%, transparent);
+      box-shadow: 0 24px 48px rgba(16, 185, 129, 0.2);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 15px;
+      background: rgba(2, 6, 14, 0.48);
+      border-bottom: 1px solid var(--border);
+      direction: ltr;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .browser-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .browser-dots span:nth-child(1) { background: #ef4444; }
+    .browser-dots span:nth-child(2) { background: #f59e0b; }
+    .browser-dots span:nth-child(3) { background: #10b981; }
+
+    .browser-url-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: rgba(148, 163, 184, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+      max-width: 210px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .web-preview-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--code-bg);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .web-preview-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .web-project-card:hover .web-preview-stage svg {
+      transform: scale(1.05);
+    }
+
+    .preview-hover-badge {
+      position: absolute;
+      inset-inline-end: 14px;
+      bottom: 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--btn-dark-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0.92;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .web-project-card:hover .preview-hover-badge {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .web-card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .web-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .web-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .web-live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .web-live-dot::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .web-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.32;
+      transition: color 0.2s ease;
+    }
+
+    .web-project-card:hover .web-title {
+      color: var(--accent);
+    }
+
+    .web-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tech-chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .web-card-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .launch-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease;
+    }
+
+    .web-project-card:hover .launch-arrow {
+      transform: translateX(4px);
+    }
+
+    html[dir="rtl"] .web-project-card:hover .launch-arrow {
+      transform: translateX(-4px);
+    }
+
+    @media (max-width: 960px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span data-i18n="brandName">Muhammad Fariz Ritonga</span>
+      </a>
+
+      <div class="header-controls">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel">Mode Terang</span>
+        </button>
+        <button type="button" id="langToggleBtn" class="lang-toggle-btn">
+          Ganti ke العربية
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TOMBOL KEMBALI KE HALAMAN UTAMA YANG MODERN & MENGAMBANG -->
+    <div class="floating-back-wrap">
+      <a href="index.html" class="btn-back-floating">
+        <span class="back-arrow-icon">←</span>
+        <span data-i18n="backToHome">Kembali ke Halaman Utama</span>
+      </a>
+
+      <a href="https://github.com/muhammadfarishsi16-code" target="_blank" rel="noopener" class="github-pill-link">
+        <span>GitHub • Lihat Github ku ↗</span>
+      </a>
+    </div>
+
+    <!-- HERO -->
+    <section class="page-hero">
+      <div class="kicker" data-i18n="kicker">Karya Web &amp; Pemrograman</div>
+      <h1 class="page-title" data-i18n="pageTitle">Website Proyek Lainnya</h1>
+      <p class="page-desc" data-i18n="pageDesc">
+        Kumpulan website lain buatan saya di luar portofolio ini. Klik salah satu kartu di bawah
+        untuk langsung membuka website tersebut.
+      </p>
+    </section>
+
+    <!-- 3 CARD PROYEK WEB LAINNYA (KLIK LANGSUNG MENUJU WEB) -->
+    <section class="projects-section">
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    /* DATA 3 WEBSITE LAIN MILIKMU (DI LUAR PORTOFOLIO INI)
+       Ganti properti `url` dengan link web aslimu (misalnya "https://nama-akun.github.io/proyek-1/" atau "proyek-1/index.html"),
+       dan `displayUrl` untuk label alamat yang tampil di bar kartu.
+    */
+    const webProjects = [
+      {
+        id: "web-1",
+        url: "http://127.0.0.1:5501/index.html",
+        displayUrl: "proyek-web-1.example.com",
+        accent: "#10b981",
+        secondary: "#38bdf8",
+        stack: ["HTML5", "CSS3", "JavaScript"],
+        idText: {
+          tag: "Proyek Web 01",
+          status: "Website Pelamaran Kerja",
+          title: "Website Proyek Pertama",
+          desc: "Tempat memajang website pertamaku di luar portofolio ini.",
+          badge: "Buka Web ↗",
+          cta: "Kunjungi Website"
+        },
+        arText: {
+          tag: "مشروع ويب ٠١",
+          status: "موقع التقديم على الوظائف",
+          title: "الموقع البرمجي الأول",
+          desc: "بطاقة لعرض موقعك الأول خارج هذا الملف الشخصي (أضف رابط موقعك في خاصية url).",
+          badge: "افتح الموقع ↗",
+          cta: "الانتقال إلى الموقع"
+        }
+      },
+      {
+        id: "web-2",
+        url: "http://127.0.0.1:5500/index.html",
+        displayUrl: "proyek-web-2.example.com",
+        accent: "#38bdf8",
+        secondary: "#fbbf24",
+        stack: ["HTML5", "CSS3", "JavaScript"],
+        idText: {
+          tag: "Proyek Web 02",
+          status: "Website Penjualan",
+          title: "Website Proyek Kedua",
+          desc: "Tempat memajang website keduaku di luar portofolio ini.",
+          badge: "Buka Web ↗",
+          cta: "Kunjungi Website"
+        },
+        arText: {
+          tag: "مشروع ويب ٠٢",
+          status: "موقع مبيعات",
+          title: "الموقع البرمجي الثاني",
+          desc: "بطاقة لعرض موقعك الثاني خارج هذا الملف الشخصي (أضف رابط موقعك في خاصية url).",
+          badge: "افتح الموقع ↗",
+          cta: "الانتقال إلى الموقع"
+        }
+      },
+      {
+        id: "web-3",
+        url: "#",
+        displayUrl: "proyek-web-3.example.com",
+        accent: "#a855f7",
+        secondary: "#10b981",
+        stack: ["HTML5", "CSS3", "JavaScript"],
+        idText: {
+          tag: "Proyek Web 03",
+          status: "Siap Dipasang Link",
+          title: "Website Proyek Ketiga",
+          desc: "Tempat memajang website ketigaku di luar portofolio ini.",
+          badge: "Buka Web ↗",
+          cta: "Kunjungi Website"
+        },
+        arText: {
+          tag: "مشروع ويب ٠٣",
+          status: "جاهز لإضافة الرابط",
+          title: "الموقع البرمجي الثالث",
+          desc: "بطاقة لعرض موقعك الثالث خارج هذا الملف الشخصي (أضف رابط موقعك في خاصية url).",
+          badge: "افتح الموقع ↗",
+          cta: "الانتقال إلى الموقع"
+        }
+      }
+    ];
+
+    const translations = {
+      id: {
+        brandName: "Muhammad Fariz Ritonga",
+        backToHome: "Kembali ke Halaman Utama",
+        kicker: "Karya Web & Pemrograman",
+        pageTitle: "Website Proyek Lainnya",
+        pageDesc: "Kumpulan website lain buatan saya di luar portofolio ini. Klik salah satu kartu di bawah untuk langsung membuka website tersebut."
+      },
+      ar: {
+        brandName: "محمد فارس ريتونغا",
+        backToHome: "العودة إلى الصفحة الرئيسية",
+        kicker: "أعمال الويب والبرمجة",
+        pageTitle: "مواقع أخرى قمت ببنائها",
+        pageDesc: "مجموعة من المواقع الأخرى خارج هذا الملف الشخصي. اضغط على أي بطاقة لفتح الموقع مباشرة."
+      }
+    };
+
+    /* SINKRONISASI TEMA & BAHASA DENGAN HALAMAN UTAMA */
+    const savedTheme = localStorage.getItem("portfolioTheme");
+    if (savedTheme === "light") {
+      document.body.classList.add("light-mode");
+    }
+
+    const savedLang = localStorage.getItem("portfolioLang");
+    let currentLang = savedLang === "ar" ? "ar" : "id";
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const langToggleBtn = document.getElementById("langToggleBtn");
+
+    function updateThemeBtn() {
+      const isLight = document.body.classList.contains("light-mode");
+      if (currentLang === "ar") {
+        themeIcon.textContent = isLight ? "🌙" : "☀️";
+        themeLabel.textContent = isLight ? "الوضع الليلي" : "الوضع النهاري";
+      } else {
+        themeIcon.textContent = isLight ? "🌙" : "☀️";
+        themeLabel.textContent = isLight ? "Mode Gelap" : "Mode Terang";
+      }
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      const isLightNow = document.body.classList.toggle("light-mode");
+      localStorage.setItem("portfolioTheme", isLightNow ? "light" : "dark");
+      updateThemeBtn();
+    });
+
+    function buildMiniMockupSvg(proj) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 480 300");
+
+      svg.innerHTML = `
+        <rect width="480" height="300" fill="#060d19" />
+        <circle cx="415" cy="48" r="95" fill="${proj.accent}" opacity="0.16" />
+        <circle cx="65" cy="255" r="105" fill="${proj.secondary}" opacity="0.13" />
+        <rect x="26" y="22" width="428" height="42" rx="10" fill="#0c182c" stroke="rgba(148,163,184,0.22)" />
+        <circle cx="48" cy="43" r="6" fill="${proj.accent}" />
+        <rect x="64" y="38" width="115" height="10" rx="5" fill="#e2e8f0" opacity="0.82" />
+        <rect x="342" y="33" width="96" height="20" rx="10" fill="${proj.accent}" opacity="0.24" />
+        <rect x="26" y="80" width="256" height="114" rx="12" fill="#0c182c" stroke="rgba(148,163,184,0.18)" />
+        <rect x="44" y="98" width="148" height="12" rx="6" fill="${proj.accent}" />
+        <rect x="44" y="120" width="214" height="9" rx="4.5" fill="#94a3b8" opacity="0.58" />
+        <rect x="44" y="138" width="178" height="9" rx="4.5" fill="#94a3b8" opacity="0.42" />
+        <rect x="44" y="160" width="94" height="20" rx="6" fill="${proj.accent}" />
+        <rect x="296" y="80" width="158" height="114" rx="12" fill="#0c182c" stroke="rgba(148,163,184,0.18)" />
+        <circle cx="375" cy="126" r="25" fill="${proj.secondary}" opacity="0.22" stroke="${proj.secondary}" stroke-width="2" />
+        <rect x="330" y="164" width="90" height="10" rx="5" fill="#cbd5e1" opacity="0.72" />
+        <rect x="26" y="210" width="428" height="64" rx="12" fill="#0c182c" stroke="rgba(148,163,184,0.18)" />
+        <text x="46" y="247" fill="${proj.accent}" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">&lt;/&gt; ${proj.displayUrl}</text>
+      `;
+
+      return svg;
+    }
+
+    const projectsGrid = document.getElementById("projectsGrid");
+
+    function renderProjects() {
+      projectsGrid.innerHTML = "";
+      const arrowChar = currentLang === "ar" ? "←" : "→";
+
+      webProjects.forEach((proj) => {
+        const txt = currentLang === "ar" ? proj.arText : proj.idText;
+
+        const cardLink = document.createElement("a");
+        cardLink.className = "web-project-card";
+        cardLink.href = proj.url;
+        if (proj.url.startsWith("http")) {
+          cardLink.target = "_blank";
+          cardLink.rel = "noopener";
+        }
+        cardLink.setAttribute("aria-label", txt.title);
+
+        const topBar = document.createElement("div");
+        topBar.className = "browser-bar";
+        topBar.innerHTML = `
+          <div class="browser-dots"><span></span><span></span><span></span></div>
+          <span class="browser-url-pill">${proj.displayUrl}</span>
+        `;
+
+        const previewStage = document.createElement("div");
+        previewStage.className = "web-preview-stage";
+        previewStage.appendChild(buildMiniMockupSvg(proj));
+
+        const hoverBadge = document.createElement("span");
+        hoverBadge.className = "preview-hover-badge";
+        hoverBadge.textContent = txt.badge;
+        previewStage.appendChild(hoverBadge);
+
+        const stackHtml = proj.stack
+          .map((item) => `<span class="tech-chip">${item}</span>`)
+          .join("");
+
+        const body = document.createElement("div");
+        body.className = "web-card-body";
+        body.innerHTML = `
+          <div class="web-meta-top">
+            <span class="web-tag">${txt.tag}</span>
+            <span class="web-live-dot">${txt.status}</span>
+          </div>
+          <h2 class="web-title">${txt.title}</h2>
+          <p class="web-desc">${txt.desc}</p>
+          <div class="tech-row">${stackHtml}</div>
+          <div class="web-card-footer">
+            <span>${txt.cta}</span>
+            <span class="launch-arrow">${arrowChar}</span>
+          </div>
+        `;
+
+        cardLink.appendChild(topBar);
+        cardLink.appendChild(previewStage);
+        cardLink.appendChild(body);
+        projectsGrid.appendChild(cardLink);
+      });
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem("portfolioLang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[lang] && translations[lang][key]) {
+          el.textContent = translations[lang][key];
+        }
+      });
+
+      langToggleBtn.textContent = lang === "ar" ? "Ganti ke Indonesia" : "Ganti ke العربية";
+      updateThemeBtn();
+      renderProjects();
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "id" ? "ar" : "id");
+    });
+
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>

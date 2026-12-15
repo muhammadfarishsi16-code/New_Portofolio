@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="id" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Karya Desain Grafis — Muhammad Fariz Ritonga</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #040914;
+        --bg-elevated: #091324;
+        --card: #0c182c;
+        --modal-bg: #111822;
+        --text: #f3f7ff;
+        --muted: #94a3b8;
+        --border: rgba(148, 163, 184, 0.16);
+        --accent: #10b981;
+        --accent-soft: rgba(16, 185, 129, 0.14);
+        --gold: #fbbf24;
+        --blue: #38bdf8;
+        --purple: #a855f7;
+        --btn-dark-text: #04110b;
+      }
+
+      body.light-mode {
+        --bg: #f8fafc;
+        --bg-elevated: #ffffff;
+        --card: #ffffff;
+        --modal-bg: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: rgba(15, 23, 42, 0.12);
+        --accent: #059669;
+        --accent-soft: rgba(5, 150, 105, 0.12);
+        --gold: #d97706;
+        --blue: #0284c7;
+        --purple: #7e22ce;
+        --btn-dark-text: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+
+      html[dir="rtl"] body {
+        font-family: "Tajawal", "Inter", sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 92%;
+        max-width: 1120px;
+        margin: 0 auto;
+      }
+
+      @keyframes cardFloatGentle {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-7px);
+        }
+      }
+
+      @keyframes backBtnFloat {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-5px);
+        }
+      }
+
+      /* ================= HEADER ================= */
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: color-mix(in srgb, var(--bg) 86%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 1rem;
+      }
+
+      .brand-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px var(--accent);
+      }
+
+      .header-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .theme-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 0.83rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .theme-toggle-btn:hover {
+        border-color: var(--accent);
+      }
+
+      .lang-toggle-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.83rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .lang-toggle-btn:hover {
+        background: var(--accent);
+        color: var(--btn-dark-text);
+      }
+
+      /* ================= TOMBOL KEMBALI MODERN & MENGAMBANG ================= */
+      .floating-back-wrap {
+        margin-top: 28px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-back-floating {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 20px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--card), var(--bg-elevated));
+        border: 1px solid color-mix(in srgb, var(--accent) 50%, var(--border));
+        color: var(--text);
+        font-weight: 700;
+        font-size: 0.88rem;
+        box-shadow:
+          0 12px 26px rgba(0, 0, 0, 0.28),
+          0 0 16px color-mix(in srgb, var(--accent) 18%, transparent);
+        animation: backBtnFloat 3.2s ease-in-out infinite;
+        transition:
+          transform 0.25s ease,
+          border-color 0.25s ease,
+          background 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .btn-back-floating:hover {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: var(--btn-dark-text);
+        transform: translateY(-4px) scale(1.02);
+      }
+
+      .back-arrow-icon {
+        transition: transform 0.25s ease;
+      }
+
+      .btn-back-floating:hover .back-arrow-icon {
+        transform: translateX(-3px);
+      }
+
+      html[dir="rtl"] .btn-back-floating:hover .back-arrow-icon {
+        transform: translateX(3px);
+      }
+
+      /* ================= HERO & FILTER ================= */
+      .page-hero {
+        padding: 22px 0 28px;
+      }
+
+      .kicker {
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .page-title {
+        font-size: clamp(1.85rem, 4.2vw, 3rem);
+        font-weight: 800;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+
+      .page-desc {
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 0.98rem;
+        margin-bottom: 22px;
+      }
+
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .filter-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      /* ================= GRID GALERI POSTER ESTETIK ================= */
+      .poster-section {
+        padding: 20px 0 64px;
+      }
+
+      .poster-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+
+      .poster-card {
+        position: relative;
+        background: linear-gradient(
+          165deg,
+          var(--card),
+          color-mix(in srgb, var(--bg-elevated) 85%, var(--accent) 4%)
+        );
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26);
+        animation: cardFloatGentle 4s ease-in-out infinite;
+        transition:
+          border-color 0.3s ease,
+          box-shadow 0.3s ease,
+          transform 0.3s ease;
+      }
+
+      .poster-card:nth-child(2) {
+        animation-delay: 0.35s;
+      }
+      .poster-card:nth-child(3) {
+        animation-delay: 0.7s;
+      }
+      .poster-card:nth-child(4) {
+        animation-delay: 1.05s;
+      }
+      .poster-card:nth-child(5) {
+        animation-delay: 1.4s;
+      }
+      .poster-card:nth-child(6) {
+        animation-delay: 1.75s;
+      }
+
+      .poster-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 70%, transparent);
+        box-shadow: 0 24px 46px rgba(16, 185, 129, 0.18);
+      }
+
+      .poster-canvas-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #070e1d;
+        border: 1px solid var(--border);
+        cursor: pointer;
+      }
+
+      .poster-canvas-frame img,
+      .poster-canvas-frame svg.poster-artwork {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .poster-card:hover .poster-canvas-frame img,
+      .poster-card:hover .poster-canvas-frame svg.poster-artwork {
+        transform: scale(1.04);
+      }
+
+      .poster-hover-veil {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(4, 9, 20, 0.86) 0%,
+          rgba(4, 9, 20, 0.14) 55%,
+          transparent 100%
+        );
+        opacity: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 16px;
+        transition: opacity 0.3s ease;
+      }
+
+      .poster-canvas-frame:hover .poster-hover-veil {
+        opacity: 1;
+      }
+
+      .zoom-pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--btn-dark-text);
+        font-size: 0.78rem;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      .poster-info {
+        padding: 4px 6px 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+
+      .poster-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .poster-tag {
+        font-size: 0.74rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .poster-tool {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--gold);
+      }
+
+      .poster-title {
+        font-size: 1.06rem;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .poster-desc {
+        font-size: 0.87rem;
+        color: var(--muted);
+      }
+
+      .poster-footer-actions {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .poster-ratio-note {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .btn-preview-poster {
+        padding: 7px 14px;
+        border-radius: 9px;
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn-preview-poster:hover {
+        background: var(--accent);
+        color: var(--btn-dark-text);
+      }
+
+      /* ================= MODAL LIGHTBOX POSTER PENUH ================= */
+      .lightbox-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(2, 6, 14, 0.85);
+        backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 9500;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          visibility 0.3s ease;
+      }
+
+      .lightbox-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .lightbox-card {
+        width: 100%;
+        max-width: 520px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: var(--modal-bg);
+        border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 30px 75px rgba(0, 0, 0, 0.65);
+      }
+
+      .lightbox-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .lightbox-close {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-weight: 700;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .lightbox-close:hover {
+        background: var(--accent);
+        color: var(--btn-dark-text);
+      }
+
+      .lightbox-stage {
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        max-height: 68vh;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #060d1b;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-stage img,
+      .lightbox-stage svg.poster-artwork {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+
+      .lightbox-caption {
+        margin-top: 12px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 960px) {
+        .poster-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .poster-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span data-i18n="brandName">Muhammad Fariz Ritonga</span>
+        </a>
+
+        <div class="header-controls">
+          <button type="button" id="themeToggleBtn" class="theme-toggle-btn">
+            <span id="themeIcon">☀️</span>
+            <span id="themeLabel">Mode Terang</span>
+          </button>
+          <button type="button" id="langToggleBtn" class="lang-toggle-btn">
+            Ganti ke العربية
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- TOMBOL KEMBALI KE HALAMAN UTAMA YANG MODERN & MENGAMBANG -->
+      <div class="floating-back-wrap">
+        <a href="index.html" class="btn-back-floating">
+          <span class="back-arrow-icon">←</span>
+          <span data-i18n="backToHome">Kembali ke Halaman Utama</span>
+        </a>
+      </div>
+
+      <!-- HERO -->
+      <section class="page-hero">
+        <div class="kicker" data-i18n="kicker">
+          Galeri Visual &amp; Tipografi
+        </div>
+        <h1 class="page-title" data-i18n="pageTitle">
+          Karya Desain Grafis &amp; Poster
+        </h1>
+        <p class="page-desc" data-i18n="pageDesc">
+          Koleksi poster dakwah, edukasi, acara sekolah, dan eksplorasi
+          tipografi visual. Klik pada poster untuk melihat tampilan penuh secara
+          detail.
+        </p>
+
+        <div
+          class="filter-bar"
+          role="group"
+          aria-label="Filter kategori poster"
+        >
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="all"
+            data-i18n="filterAll"
+          >
+            Semua (6)
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="dakwah"
+            data-i18n="filterDakwah"
+          >
+            Poster Dakwah
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="edukasi"
+            data-i18n="filterEdu"
+          >
+            Edukasi &amp; Bahasa
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="event"
+            data-i18n="filterEvent"
+          >
+            Acara &amp; Tipografi
+          </button>
+        </div>
+      </section>
+
+      <!-- GRID 6 CARD POSTER -->
+      <section class="poster-section">
+        <div class="poster-grid" id="posterGrid"></div>
+      </section>
+    </main>
+
+    <!-- MODAL LIGHTBOX POSTER PENUH -->
+    <div
+      id="lightboxBackdrop"
+      class="lightbox-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightboxTitle"
+    >
+      <div class="lightbox-card">
+        <div class="lightbox-header">
+          <h2
+            id="lightboxTitle"
+            style="font-size: 1.08rem; font-weight: 700"
+          ></h2>
+          <button
+            type="button"
+            id="lightboxClose"
+            class="lightbox-close"
+            aria-label="Tutup"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="lightboxStage" class="lightbox-stage"></div>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script>
+      /* Pembuat poster SVG sesuai tema tiap kartu (jika imageSrc diisi, gambar eksternal yang dipakai) */
+      function createThemedPosterSvg(id, lang) {
+        const isAr = lang === "ar";
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 600 800");
+        svg.setAttribute("class", "poster-artwork");
+        svg.setAttribute("role", "img");
+
+        const posterDesigns = {
+          "poster-1": {
+            bg1: "#071826",
+            bg2: "#0d3b2e",
+            accent: "#10b981",
+            secondary: "#fbbf24",
+            badge: isAr ? "ملصق دعوي • ٠١" : "POSTER DAKWAH • 01",
+            headline: isAr ? "آداب طلب العلم" : "ADAB MENUNTUT ILMU",
+            subline: isAr
+              ? "إخلاص النية • حسن الخلق • المداومة"
+              : "Ikhlas • Beradab • Istiqamah",
+            quote: isAr
+              ? "العلم نور يهدي إلى طريق الرشاد"
+              : "Ilmu cahaya yang menuntun langkah menuju kebaikan.",
+            footerLeft: "MUHAMMAD FARIZ RITONGA",
+            footerRight: "3:4",
+          },
+          "poster-2": {
+            bg1: "#09192f",
+            bg2: "#0c3454",
+            accent: "#38bdf8",
+            secondary: "#34d399",
+            badge: isAr ? "تعليم اللغة • ٠٢" : "EDUKASI BAHASA • 02",
+            headline: isAr ? "مفردات يومية" : "MUFRODAT HARIAN",
+            subline: isAr
+              ? "كِتَابٌ • قَلَمٌ • عِلْمٌ • مَجْلِسٌ"
+              : "Kitab • Qolam • 'Ilmun • Majlis",
+            quote: isAr
+              ? "تعلّم العربية مفتاح الفهم والبيان"
+              : "Latihan kosakata rutin memperkuat pemahaman teks.",
+            footerLeft: "ARABIC STUDY",
+            footerRight: "3:4",
+          },
+          "poster-3": {
+            bg1: "#18132c",
+            bg2: "#2b1c4a",
+            accent: "#a855f7",
+            secondary: "#fbbf24",
+            badge: isAr ? "ملصق فعالية • ٠٣" : "ACARA SEKOLAH • 03",
+            headline: isAr ? "لقاء علمي ومجلس" : "KAJIAN & DISKUSI",
+            subline: isAr
+              ? "تبادل الفوائد • بناء الهمّة"
+              : "Berbagi Faidah • Membangun Semangat",
+            quote: isAr
+              ? "مجالس العلم ربيع القلوب"
+              : "Majelis ilmu menyegarkan semangat belajar bersama.",
+            footerLeft: "EVENT POSTER",
+            footerRight: "3:4",
+          },
+          "poster-4": {
+            bg1: "#1a1408",
+            bg2: "#2e2009",
+            accent: "#fbbf24",
+            secondary: "#10b981",
+            badge: isAr ? "ملصق دعوي • ٠٤" : "MUTIARA HADITS • 04",
+            headline: isAr ? "الخير في الثبات" : "KEBAIKAN DALAM TEKUN",
+            subline: isAr
+              ? "أحبّ الأعمال إلى الله أدومها"
+              : "Amalan paling dicintai adalah yang berkelanjutan",
+            quote: isAr
+              ? "خطوة صغيرة مستمرة تصنع أثرًا كبيرًا"
+              : "Langkah kecil yang konsisten membentuk kebiasaan kuat.",
+            footerLeft: "HADITS & ADAB",
+            footerRight: "3:4",
+          },
+          "poster-5": {
+            bg1: "#061f24",
+            bg2: "#0a3b42",
+            accent: "#22d3ee",
+            secondary: "#fbbf24",
+            badge: isAr ? "تطوير الذات • ٠٥" : "MANAJEMEN WAKTU • 05",
+            headline: isAr ? "تنظيم الوقت" : "FOKUS & RUTINITAS",
+            subline: isAr
+              ? "أولوية • تركيز • مراجعة"
+              : "Prioritas • Fokus • Muraja'ah",
+            quote: isAr
+              ? "الوقت رأس مال الطالب المجتهد"
+              : "Mengatur waktu belajar membantu menjaga keseimbangan.",
+            footerLeft: "STUDY TIPS",
+            footerRight: "3:4",
+          },
+          "poster-6": {
+            bg1: "#111827",
+            bg2: "#1e293b",
+            accent: "#10b981",
+            secondary: "#38bdf8",
+            badge: isAr ? "زخرفة وخط • ٠٦" : "GEOMETRI & VISUAL • 06",
+            headline: isAr ? "تناسق الشكل" : "HARMONI BENTUK",
+            subline: isAr
+              ? "توازن • إيقاع • جمال"
+              : "Keseimbangan • Ritme • Tipografi",
+            quote: isAr
+              ? "الجمال في بساطة التكوين ووضوحه"
+              : "Komposisi rapi lahir dari keseimbangan ruang dan warna.",
+            footerLeft: "TYPOGRAPHY ART",
+            footerRight: "3:4",
+          },
+        };
+
+        const d = posterDesigns[id] || posterDesigns["poster-1"];
+        const gradId = "grad-" + id;
+
+        svg.innerHTML = `
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${d.bg1}" />
+            <stop offset="100%" stop-color="${d.bg2}" />
+          </linearGradient>
+        </defs>
+        <rect width="600" height="800" fill="url(#${gradId})" />
+        <circle cx="510" cy="120" r="150" fill="${d.accent}" opacity="0.14" />
+        <circle cx="95" cy="680" r="170" fill="${d.secondary}" opacity="0.12" />
+        <rect x="34" y="34" width="532" height="732" rx="28" fill="none" stroke="${d.accent}" stroke-opacity="0.38" stroke-width="2.5" />
+        <rect x="64" y="72" width="230" height="38" rx="19" fill="${d.accent}" fill-opacity="0.18" />
+        <text x="179" y="97" text-anchor="middle" fill="${d.accent}" font-size="16" font-weight="700" font-family="Inter, Tajawal, sans-serif">${d.badge}</text>
+        <polygon points="300,210 385,295 300,380 215,295" fill="none" stroke="${d.secondary}" stroke-width="3" opacity="0.8" />
+        <circle cx="300" cy="295" r="46" fill="${d.accent}" fill-opacity="0.22" stroke="${d.accent}" stroke-width="2.5" />
+        <text x="300" y="455" text-anchor="middle" fill="#f8fafc" font-size="38" font-weight="800" font-family="Inter, Tajawal, sans-serif">${d.headline}</text>
+        <text x="300" y="502" text-anchor="middle" fill="${d.secondary}" font-size="20" font-weight="600" font-family="Inter, Tajawal, sans-serif">${d.subline}</text>
+        <line x1="120" y1="540" x2="480" y2="540" stroke="#94a3b8" stroke-opacity="0.25" stroke-width="1.5" />
+        <text x="300" y="592" text-anchor="middle" fill="#e2e8f0" font-size="19" font-family="Inter, Tajawal, sans-serif">${d.quote}</text>
+        <line x1="64" y1="705" x2="536" y2="705" stroke="#94a3b8" stroke-opacity="0.22" stroke-width="1.5" />
+        <text x="72" y="738" fill="#94a3b8" font-size="15" font-weight="600" font-family="Inter, Tajawal, sans-serif">${d.footerLeft}</text>
+        <text x="528" y="738" text-anchor="end" fill="${d.accent}" font-size="15" font-weight="700" font-family="Inter, Tajawal, sans-serif">${d.footerRight}</text>
+      `;
+
+        return svg;
+      }
+
+      /* DATA 6 KARYA POSTER (bisa diganti ke imageSrc foto asli kapan saja) */
+      const posterItems = [
+        {
+          id: "poster-1",
+          category: "dakwah",
+          ratio: "3:4 • Poster",
+          imageSrc: "image/menuntut ilmu.png",
+          idText: {
+            tag: "Poster Dakwah",
+            tool: "Desain Poster",
+            title: "Poster Adab Menuntut Ilmu",
+            desc: "Komposisi poster bernuansa hijau zamrud dan emas dengan pesan adab dalam belajar.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "ملصق دعوي",
+            tool: "تصميم ملصق",
+            title: "ملصق آداب طلب العلم",
+            desc: "تصميم ملصق بألوان هادئة يبرز معاني الإخلاص والأدب والمداومة.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+        {
+          id: "poster-2",
+          category: "edukasi",
+          ratio: "3:4 • Poster",
+          imageSrc: "image/mufrodat.png",
+          idText: {
+            tag: "Edukasi Bahasa",
+            tool: "Desain Poster",
+            title: "Poster Mufrodat Bahasa Arab Harian",
+            desc: "Poster edukasi kosakata bahasa Arab yang ringkas dan mudah dibaca.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "تعليم اللغة",
+            tool: "تصميم تعليمي",
+            title: "ملصق المفردات العربية اليومية",
+            desc: "ملصق تعليمي يعرض مفردات عربية أساسية بتنسيق واضح.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+        {
+          id: "poster-3",
+          category: "event",
+          ratio: "3:4 • Poster",
+          imageSrc: "",
+          idText: {
+            tag: "Poster Acara",
+            tool: "Desain Poster",
+            title: "Poster Kajian & Diskusi Sekolah",
+            desc: "Poster kegiatan belajar bersama dengan aksen ungu dan emas.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "ملصق فعالية",
+            tool: "تصميم بصري",
+            title: "ملصق اللقاء العلمي والنشاط المدرسي",
+            desc: "تصميم ملصق للأنشطة واللقاءات العلمية بأسلوب حديث.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+        {
+          id: "poster-4",
+          category: "dakwah",
+          ratio: "3:4 • Poster",
+          imageSrc: "image/kata2.png",
+          idText: {
+            tag: "Poster Dakwah",
+            tool: "Desain Poster",
+            title: "Poster Mutiara Hadits & Ketekunan",
+            desc: "Poster bertema keutamaan konsistensi dalam amal dan menuntut ilmu.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "ملصق دعوي",
+            tool: "خطوط وتنسيق",
+            title: "ملصق الثبات والمداومة على الخير",
+            desc: "ملصق يركّز على قيمة الاستمرار والمداومة في العمل النافع.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+        {
+          id: "poster-5",
+          category: "edukasi",
+          ratio: "3:4 • Poster",
+          imageSrc: "image/poster jaga lingkungan.jpg",
+          idText: {
+            tag: "Edukasi & Teknis",
+            tool: "Desain Poster",
+            title: "Poster Fokus & Manajemen Waktu",
+            desc: "Poster tips mengatur fokus, prioritas, serta muraja'ah harian.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "تطوير الذات",
+            tool: "تصميم جرافيك",
+            title: "ملصق تنظيم الوقت والتركيز",
+            desc: "ملصق إرشادي حول ترتيب الأولويات والتركيز والمراجعة.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+        {
+          id: "poster-6",
+          category: "event",
+          ratio: "3:4 • Poster",
+          imageSrc: "image/Kata2.jpg",
+          idText: {
+            tag: "Tipografi & Seni",
+            tool: "Desain Poster",
+            title: "Poster Harmoni Bentuk & Tipografi",
+            desc: "Eksplorasi komposisi geometris dan tata letak tipografi modern.",
+            viewBtn: "Lihat Penuh ↗",
+          },
+          arText: {
+            tag: "زخرفة وخط",
+            tool: "تجربة بصرية",
+            title: "ملصق التناسق الهندسي والخط",
+            desc: "تجربة بصرية تجمع بين الأشكال الهندسية وتوازن التنسيق.",
+            viewBtn: "عرض كامل ↗",
+          },
+        },
+      ];
+
+      const translations = {
+        id: {
+          brandName: "Muhammad Fariz Ritonga",
+          backToHome: "Kembali ke Halaman Utama",
+          kicker: "Galeri Visual & Tipografi",
+          pageTitle: "Karya Desain Grafis & Poster",
+          pageDesc:
+            "Koleksi poster dakwah, edukasi, acara sekolah, dan eksplorasi tipografi visual. Klik pada poster untuk melihat tampilan penuh secara detail.",
+          filterAll: "Semua (6)",
+          filterDakwah: "Poster Dakwah",
+          filterEdu: "Edukasi & Bahasa",
+          filterEvent: "Acara & Tipografi",
+        },
+        ar: {
+          brandName: "محمد فارس ريتونغا",
+          backToHome: "العودة إلى الصفحة الرئيسية",
+          kicker: "المعرض البصري والتصميم",
+          pageTitle: "أعمال التصميم الجرافيكي والملصقات",
+          pageDesc:
+            "مجموعة من الملصقات الدعوية والتعليمية وتصاميم الفعاليات والخطوط. اضغط على أي ملصق لعرضه بالحجم الكامل.",
+          filterAll: "الكل (٦)",
+          filterDakwah: "ملصقات دعوية",
+          filterEdu: "تعليم ولغات",
+          filterEvent: "فعاليات وخطوط",
+        },
+      };
+
+      /* SINKRONISASI TEMA & BAHASA DENGAN HALAMAN UTAMA */
+      const savedTheme = localStorage.getItem("portfolioTheme");
+      if (savedTheme === "light") {
+        document.body.classList.add("light-mode");
+      }
+
+      const savedLang = localStorage.getItem("portfolioLang");
+      let currentLang = savedLang === "ar" ? "ar" : "id";
+      let activeFilter = "all";
+
+      const themeToggleBtn = document.getElementById("themeToggleBtn");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+      const langToggleBtn = document.getElementById("langToggleBtn");
+
+      function updateThemeBtn() {
+        const isLight = document.body.classList.contains("light-mode");
+        if (currentLang === "ar") {
+          themeIcon.textContent = isLight ? "🌙" : "☀️";
+          themeLabel.textContent = isLight ? "الوضع الليلي" : "الوضع النهاري";
+        } else {
+          themeIcon.textContent = isLight ? "🌙" : "☀️";
+          themeLabel.textContent = isLight ? "Mode Gelap" : "Mode Terang";
+        }
+      }
+
+      themeToggleBtn.addEventListener("click", () => {
+        const isLightNow = document.body.classList.toggle("light-mode");
+        localStorage.setItem("portfolioTheme", isLightNow ? "light" : "dark");
+        updateThemeBtn();
+      });
+
+      function buildPosterVisual(item, lang) {
+        const txt = lang === "ar" ? item.arText : item.idText;
+        if (item.imageSrc) {
+          const img = document.createElement("img");
+          img.src = item.imageSrc;
+          img.alt = txt.title;
+          return img;
+        }
+        return createThemedPosterSvg(item.id, lang);
+      }
+
+      const posterGrid = document.getElementById("posterGrid");
+
+      function renderPosters() {
+        posterGrid.innerHTML = "";
+        const filtered = posterItems.filter(
+          (item) => activeFilter === "all" || item.category === activeFilter,
+        );
+
+        filtered.forEach((item) => {
+          const txt = currentLang === "ar" ? item.arText : item.idText;
+          const card = document.createElement("article");
+          card.className = "poster-card";
+
+          const frame = document.createElement("div");
+          frame.className = "poster-canvas-frame";
+          frame.appendChild(buildPosterVisual(item, currentLang));
+
+          const veil = document.createElement("div");
+          veil.className = "poster-hover-veil";
+          veil.innerHTML = `<span class="zoom-pill-badge">${txt.viewBtn}</span>`;
+          frame.appendChild(veil);
+          frame.addEventListener("click", () => openLightbox(item.id));
+
+          const info = document.createElement("div");
+          info.className = "poster-info";
+          info.innerHTML = `
+          <div class="poster-top-row">
+            <span class="poster-tag">${txt.tag}</span>
+            <span class="poster-tool">${txt.tool}</span>
+          </div>
+          <h3 class="poster-title">${txt.title}</h3>
+          <p class="poster-desc">${txt.desc}</p>
+          <div class="poster-footer-actions">
+            <span class="poster-ratio-note">${item.ratio}</span>
+            <button type="button" class="btn-preview-poster" data-open-poster="${item.id}">${txt.viewBtn}</button>
+          </div>
+        `;
+
+          card.appendChild(frame);
+          card.appendChild(info);
+          posterGrid.appendChild(card);
+        });
+
+        posterGrid.querySelectorAll("[data-open-poster]").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            openLightbox(btn.getAttribute("data-open-poster")),
+          );
+        });
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem("portfolioLang", lang);
+        document.documentElement.setAttribute("lang", lang);
+        document.documentElement.setAttribute(
+          "dir",
+          lang === "ar" ? "rtl" : "ltr",
+        );
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        langToggleBtn.textContent =
+          lang === "ar" ? "Ganti ke Indonesia" : "Ganti ke العربية";
+        updateThemeBtn();
+        renderPosters();
+      }
+
+      langToggleBtn.addEventListener("click", () => {
+        applyLanguage(currentLang === "id" ? "ar" : "id");
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".filter-btn")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.getAttribute("data-filter");
+          renderPosters();
+        });
+      });
+
+      /* LIGHTBOX POSTER PENUH */
+      const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+      const lightboxStage = document.getElementById("lightboxStage");
+      const lightboxTitle = document.getElementById("lightboxTitle");
+      const lightboxCaption = document.getElementById("lightboxCaption");
+      const lightboxClose = document.getElementById("lightboxClose");
+
+      function openLightbox(id) {
+        const item = posterItems.find((p) => p.id === id);
+        if (!item) return;
+        const txt = currentLang === "ar" ? item.arText : item.idText;
+
+        lightboxTitle.textContent = txt.title;
+        lightboxCaption.textContent = txt.desc;
+        lightboxStage.innerHTML = "";
+        lightboxStage.appendChild(buildPosterVisual(item, currentLang));
+        lightboxBackdrop.classList.add("active");
+      }
+
+      function closeLightbox() {
+        lightboxBackdrop.classList.remove("active");
+        lightboxStage.innerHTML = "";
+      }
+
+      lightboxClose.addEventListener("click", closeLightbox);
+      lightboxBackdrop.addEventListener("click", (e) => {
+        if (e.target === lightboxBackdrop) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      applyLanguage(currentLang);
+    </script>
+  </body>
+</html>
